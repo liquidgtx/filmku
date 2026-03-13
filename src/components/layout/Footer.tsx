@@ -1,18 +1,9 @@
 export function Footer() {
   return (
     <footer className="w-full border-t border-border bg-background py-6 mt-10">
-      <div className="container flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left text-sm text-muted-foreground">
-        <div>
-          <p>© {new Date().getFullYear()} MyKisah Drama. All rights reserved.</p>
-        </div>
-        <div className="flex gap-4">
-          <a href="#" className="hover:text-foreground transition-colors">
-            Terms
-          </a>
-          <a href="#" className="hover:text-foreground transition-colors">
-            Privacy
-          </a>
-        </div>
+      <div className="container flex flex-col items-center justify-center gap-1 text-center text-sm text-muted-foreground">
+        <p>&copy; {new Date().getFullYear()} Dramix. All rights reserved.</p>
+        <p className="text-xs">Made with ❤️ by ediology</p>
       </div>
     </footer>
   );

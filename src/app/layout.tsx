@@ -1,20 +1,48 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Quicksand, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fontSans = Quicksand({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fontMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
+
+const SITE_NAME = "Dramix";
+const SITE_DESC =
+  "Portal streaming short drama terlengkap — koleksi mini-series trending dan populer.";
 
 export const metadata: Metadata = {
-  title: "MyKisah Drama | Short Drama Portal",
-  description: "A comprehensive short drama aggregator featuring trending and popular mini-series.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dramix.tv"),
+  title: {
+    default: `${SITE_NAME} — Short Drama Streaming`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESC,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — Short Drama Streaming`,
+    description: SITE_DESC,
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — Short Drama Streaming`,
+    description: SITE_DESC,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -28,8 +56,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://api-short.stor.co.id" />
+        <link rel="preconnect" href="https://cdn-short.stor.co.id" />
+        <link rel="dns-prefetch" href="https://api-short.stor.co.id" />
+        <link rel="dns-prefetch" href="https://cdn-short.stor.co.id" />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}
       >
         <ThemeProvider
           attribute="class"

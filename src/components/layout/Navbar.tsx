@@ -12,12 +12,12 @@ export function Navbar() {
             <Clapperboard className="w-5 h-5" />
           </div>
           <span className="font-bold text-xl hidden sm:inline-block tracking-tight text-foreground">
-            MyKisah
+            Dramix
           </span>
         </Link>
 
         {/* Search Placeholder (will be replaced by full search later) */}
-        <div className="flex-1 max-w-sm mx-4">
+        <div className="flex-1 max-w-xs sm:max-w-sm mx-2 sm:mx-4">
           <Link href="/search">
             <div className="relative group w-full cursor-pointer">
               <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-muted-foreground group-hover:text-foreground transition-colors">
