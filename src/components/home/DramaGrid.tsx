@@ -25,7 +25,7 @@ export function DramaGrid({ tag }: DramaGridProps) {
         <h2 className="text-2xl font-bold mb-6">
           {tag || "Drama Terbaru"}
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
           {[...Array(20)].map((_, i) => (
             <div key={i} className="bg-muted aspect-[2/3] rounded-xl animate-pulse" />
           ))}
@@ -80,7 +80,7 @@ export function DramaGrid({ tag }: DramaGridProps) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 md:gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
         {displayDramas.map((drama: any) => (
           <DramaCard
             key={drama.id}

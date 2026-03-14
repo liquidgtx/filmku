@@ -48,8 +48,9 @@ export function HeroSection() {
         const isActive = index === activeIndex;
         const isNext = index === nextIndex;
 
-        // Only mount active and next slide
+        // Only mount active and next slide, skip if no cover image
         if (!isActive && !isNext) return null;
+        if (!drama.cover_url) return null;
 
         return (
           <div
