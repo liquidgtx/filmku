@@ -22,7 +22,7 @@ export function FilterSidebar({
   ];
 
   return (
-    <div className="w-full space-y-8 bg-card rounded-2xl p-6 border border-border shadow-sm sticky top-24">
+    <div className="w-full space-y-8 md:bg-card md:rounded-2xl md:p-6 md:border md:border-border md:shadow-sm md:sticky md:top-24">
       {/* Genre Filter */}
       <div className="space-y-4">
         <h3 className="font-semibold text-lg tracking-tight">Kategori</h3>

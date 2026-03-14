@@ -9,7 +9,7 @@ import { DramaCard } from "@/components/ui/DramaCard";
 import { dramaService } from "@/services/drama.service";
 import { useDramas } from "@/hooks/useDramas";
 import { useDebounce } from "@/hooks/useDebounce";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 
 export function SearchLayout() {
   const router = useRouter();
@@ -23,6 +23,9 @@ export function SearchLayout() {
   const [activeGenre, setActiveGenre] = useState(initialGenre);
   const [activeLang, setActiveLang] = useState(initialLang);
   const [page, setPage] = useState(1);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const activeFilterCount = (activeGenre ? 1 : 0) + (activeLang ? 1 : 0);
 
   const debouncedQuery = useDebounce(globalSearchStr, 400);
 
@@ -99,8 +102,8 @@ export function SearchLayout() {
   return (
     <div className="container py-8 md:py-12">
       <div className="flex flex-col md:flex-row gap-8">
-        {/* Sidebar */}
-        <aside className="w-full md:w-64 lg:w-72 shrink-0">
+        {/* Sidebar - hidden on mobile */}
+        <aside className="hidden md:block w-64 lg:w-72 shrink-0">
           <FilterSidebar
             activeGenre={activeGenre}
             activeLanguage={activeLang}
@@ -109,13 +112,61 @@ export function SearchLayout() {
           />
         </aside>
 
+        {/* Mobile filter overlay */}
+        {mobileFilterOpen && (
+          <div className="fixed inset-0 z-50 md:hidden">
+            <div
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setMobileFilterOpen(false)}
+            />
+            <div className="absolute bottom-0 left-0 right-0 max-h-[75vh] overflow-y-auto bg-background rounded-t-3xl p-6 animate-in slide-in-from-bottom duration-300">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold">Filter</h2>
+                <button
+                  onClick={() => setMobileFilterOpen(false)}
+                  className="p-2 rounded-xl hover:bg-muted transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <FilterSidebar
+                activeGenre={activeGenre}
+                activeLanguage={activeLang}
+                onGenreChange={(genre) => {
+                  setActiveGenre(genre);
+                }}
+                onLanguageChange={(lang) => {
+                  setActiveLang(lang);
+                }}
+              />
+            </div>
+          </div>
+        )}
+
         {/* Content */}
         <div className="flex-1 space-y-6">
-          <SearchInput
-            keyword={globalSearchStr}
-            onChange={setGlobalSearchStr}
-            isLoading={isLoading}
-          />
+          <div className="flex gap-2">
+            <div className="flex-1">
+              <SearchInput
+                keyword={globalSearchStr}
+                onChange={setGlobalSearchStr}
+                isLoading={isLoading}
+              />
+            </div>
+            {/* Mobile filter button */}
+            <button
+              onClick={() => setMobileFilterOpen(true)}
+              className="md:hidden flex items-center justify-center w-14 h-14 rounded-2xl border border-input bg-background/50 hover:bg-muted transition-all shadow-sm hover:shadow-md shrink-0 relative"
+              aria-label="Filter"
+            >
+              <SlidersHorizontal className="w-5 h-5" />
+              {activeFilterCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          </div>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
