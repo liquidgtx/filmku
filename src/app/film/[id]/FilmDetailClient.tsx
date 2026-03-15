@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { dramaService } from "@/services/drama.service";
-import { Episode } from "@/types/drama";
+import { filmService } from "@/services/film.service";
+import { Episode } from "@/types/film";
 import Image from "next/image";
 import Link from "next/link";
 import { Play, Film, Clock, BookOpen, Lock, ArrowLeft } from "lucide-react";
@@ -11,8 +11,8 @@ interface Props {
   id: string;
 }
 
-export default function DramaDetailClient({ id }: Props) {
-  const [drama, setDrama] = useState<any>(null);
+export default function FilmDetailClient({ id }: Props) {
+  const [film, setFilm] = useState<any>(null);
   const [episodes, setEpisodes] = useState<Episode[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -20,15 +20,15 @@ export default function DramaDetailClient({ id }: Props) {
   useEffect(() => {
     if (!id) return;
     setIsLoading(true);
-    dramaService
-      .getDramaById(id)
+    filmService
+      .getFilmById(id)
       .then((res) => {
-        setDrama(res.data?.drama);
+        setFilm(res.data?.drama);
         setEpisodes(res.data?.episodes || []);
       })
       .catch((e) => {
         console.error(e);
-        setError("Gagal memuat data drama.");
+        setError("Failed to load film data.");
       })
       .finally(() => setIsLoading(false));
   }, [id]);
@@ -51,11 +51,11 @@ export default function DramaDetailClient({ id }: Props) {
     );
   }
 
-  if (error || !drama) {
+  if (error || !film) {
     return (
       <div className="container py-24 text-center space-y-4">
-        <p className="text-destructive font-semibold text-xl">⚠️ {error || "Drama tidak ditemukan."}</p>
-        <Link href="/" className="text-primary underline">Kembali ke beranda</Link>
+        <p className="text-destructive font-semibold text-xl">{error || "Film not found."}</p>
+        <Link href="/" className="text-primary underline">Back to home</Link>
       </div>
     );
   }
@@ -67,10 +67,10 @@ export default function DramaDetailClient({ id }: Props) {
     <div className="min-h-screen pb-16">
       {/* Hero Banner */}
       <div className="relative w-full h-[40vh] sm:h-[45vh] md:h-[50vh] min-h-[250px] sm:min-h-[300px] md:min-h-[350px] max-h-[550px] overflow-hidden">
-        {drama.cover_url ? (
+        {film.cover_url ? (
           <Image
-            src={drama.cover_url}
-            alt={drama.title}
+            src={film.cover_url}
+            alt={film.title}
             fill
             priority
             sizes="100vw"
@@ -89,7 +89,7 @@ export default function DramaDetailClient({ id }: Props) {
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-background/30 backdrop-blur-md hover:bg-background/60 text-foreground text-sm font-medium transition-all"
           >
             <ArrowLeft className="w-4 h-4" />
-            Kembali
+            Back
           </Link>
         </div>
       </div>
@@ -98,10 +98,10 @@ export default function DramaDetailClient({ id }: Props) {
       <div className="container -mt-16 sm:-mt-20 md:-mt-28 relative z-10 space-y-6 sm:space-y-8">
         <div className="flex flex-col md:flex-row gap-8">
           <div className="w-48 shrink-0 rounded-2xl overflow-hidden shadow-2xl hidden md:block border border-white/10">
-            {drama.cover_url ? (
+            {film.cover_url ? (
               <Image
-                src={drama.cover_url}
-                alt={drama.title}
+                src={film.cover_url}
+                alt={film.title}
                 width={192}
                 height={288}
                 quality={70}
@@ -116,46 +116,46 @@ export default function DramaDetailClient({ id }: Props) {
 
           <div className="flex-1 space-y-4 pt-4 md:pt-20">
             <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-              {drama.title}
+              {film.title}
             </h1>
 
             <div className="flex flex-wrap gap-2">
-              {drama.provider_name && (
+              {film.provider_name && (
                 <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
-                  {drama.provider_name}
+                  {film.provider_name}
                 </span>
               )}
-              {drama.language && (
+              {film.language && (
                 <span className="px-3 py-1 bg-secondary/50 text-secondary-foreground text-xs font-semibold rounded-full">
-                  🌐 {drama.language}
+                  {film.language}
                 </span>
               )}
-              {drama.is_dubbed && (
+              {film.is_dubbed && (
                 <span className="px-3 py-1 bg-accent/20 text-accent-foreground text-xs font-semibold rounded-full">
-                  🎙 Dubbing
+                  Dubbing
                 </span>
               )}
               <span className="px-3 py-1 bg-muted text-muted-foreground text-xs font-semibold rounded-full flex items-center gap-1">
                 <BookOpen className="w-3 h-3" />
-                {drama.chapter_count} Episode
+                {film.chapter_count} Episodes
               </span>
               <span className="px-3 py-1 bg-muted text-muted-foreground text-xs font-semibold rounded-full flex items-center gap-1">
                 <Film className="w-3 h-3" />
-                {publishedEpisodes.length} Tersedia
+                {publishedEpisodes.length} Available
               </span>
             </div>
 
             <p className="text-muted-foreground leading-relaxed max-w-2xl">
-              {drama.introduction || "Tidak ada sinopsis tersedia untuk drama ini."}
+              {film.introduction || "No synopsis available for this film."}
             </p>
 
             {publishedEpisodes.length > 0 && (
               <Link
-                href={`/watch/${drama.id}/${publishedEpisodes[0].episode_index}`}
+                href={`/watch/${film.id}/${publishedEpisodes[0].episode_index}`}
                 className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 sm:px-8 sm:py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 mt-2"
               >
                 <Play className="w-5 h-5 fill-current" />
-                Mulai Tonton
+                Start Watching
               </Link>
             )}
           </div>
@@ -163,9 +163,9 @@ export default function DramaDetailClient({ id }: Props) {
 
         <div className="space-y-4">
           <h2 className="text-xl font-bold tracking-tight">
-            Daftar Episode
+            Episodes
             <span className="ml-3 text-sm font-normal text-muted-foreground">
-              ({publishedEpisodes.length} tersedia dari {episodes.length})
+              ({publishedEpisodes.length} available of {episodes.length})
             </span>
           </h2>
 
@@ -176,7 +176,7 @@ export default function DramaDetailClient({ id }: Props) {
                 <div key={ep.id} className="relative group">
                   {isAvailable ? (
                     <Link
-                      href={`/watch/${drama.id}/${ep.episode_index}`}
+                      href={`/watch/${film.id}/${ep.episode_index}`}
                       className="flex items-center justify-center h-12 w-full rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/20 hover:border-transparent text-sm font-semibold transition-all shadow-sm hover:shadow-primary/20 hover:-translate-y-0.5"
                     >
                       {ep.episode_index}
@@ -195,7 +195,7 @@ export default function DramaDetailClient({ id }: Props) {
           {comingSoonEpisodes.length > 0 && (
             <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
-              {comingSoonEpisodes.length} episode lainnya segera hadir
+              {comingSoonEpisodes.length} more episodes coming soon
             </p>
           )}
         </div>

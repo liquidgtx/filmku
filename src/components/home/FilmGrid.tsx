@@ -1,29 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useDramas } from "@/hooks/useDramas";
-import { DramaCard } from "@/components/ui/DramaCard";
+import { useFilms } from "@/hooks/useFilms";
+import { FilmCard } from "@/components/ui/FilmCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-interface DramaGridProps {
+interface FilmGridProps {
   tag?: string;
 }
 
-export function DramaGrid({ tag }: DramaGridProps) {
+export function FilmGrid({ tag }: FilmGridProps) {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     setPage(1);
   }, [tag]);
 
-  const { dramas, meta, isLoading, isError } = useDramas(page, 20, tag);
+  const { films, meta, isLoading, isError } = useFilms(page, 20, tag);
   const totalPages = meta?.total_pages || 1;
 
   if (isLoading) {
     return (
       <div className="container py-8">
         <h2 className="text-2xl font-bold mb-6">
-          {tag || "Drama Terbaru"}
+          {tag || "Latest Films"}
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
           {[...Array(20)].map((_, i) => (
@@ -34,20 +34,20 @@ export function DramaGrid({ tag }: DramaGridProps) {
     );
   }
 
-  if (isError || !dramas || dramas.length === 0) {
+  if (isError || !films || films.length === 0) {
     return (
       <div className="container py-12 text-center text-muted-foreground">
         {tag
-          ? `Belum ada drama dengan kategori "${tag}".`
-          : "Belum ada drama yang tersedia saat ini."}
+          ? `No films found in "${tag}" category.`
+          : "No films available at this time."}
       </div>
     );
   }
 
   const seen = new Set<string | number>();
-  const displayDramas = dramas.filter((drama: any) => {
-    if (seen.has(drama.id)) return false;
-    seen.add(drama.id);
+  const displayFilms = films.filter((film: any) => {
+    if (seen.has(film.id)) return false;
+    seen.add(film.id);
     return true;
   });
 
@@ -71,23 +71,23 @@ export function DramaGrid({ tag }: DramaGridProps) {
     <section className="container py-8 space-y-8">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">
-          {tag || "Drama Terbaru"}
+          {tag || "Latest Films"}
         </h2>
         {meta && (
           <span className="text-sm text-muted-foreground">
-            Halaman {page} dari {totalPages}
+            Page {page} of {totalPages}
           </span>
         )}
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
-        {displayDramas.map((drama: any) => (
-          <DramaCard
-            key={drama.id}
-            id={drama.id}
-            title={drama.title}
-            coverImage={drama.cover_url}
-            episodeCount={drama.chapter_count}
+        {displayFilms.map((film: any) => (
+          <FilmCard
+            key={film.id}
+            id={film.id}
+            title={film.title}
+            coverImage={film.cover_url}
+            episodeCount={film.chapter_count}
           />
         ))}
       </div>
@@ -98,7 +98,7 @@ export function DramaGrid({ tag }: DramaGridProps) {
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
             className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-muted hover:bg-primary/20 hover:text-primary text-muted-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
-            aria-label="Halaman sebelumnya"
+            aria-label="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -130,7 +130,7 @@ export function DramaGrid({ tag }: DramaGridProps) {
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
             className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-muted hover:bg-primary/20 hover:text-primary text-muted-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
-            aria-label="Halaman berikutnya"
+            aria-label="Next page"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

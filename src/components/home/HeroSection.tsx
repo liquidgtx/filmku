@@ -1,17 +1,17 @@
 "use client";
 
-import { useDramas } from "@/hooks/useDramas";
+import { useFilms } from "@/hooks/useFilms";
 import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 
 export function HeroSection() {
-  const { dramas, isLoading, isError } = useDramas(1, 20);
+  const { films, isLoading, isError } = useFilms(1, 20);
 
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const trendingList = dramas.slice(0, 5);
+  const trendingList = films.slice(0, 5);
 
   const nextSlide = useCallback(
     () => setActiveIndex((curr) => (curr + 1) % trendingList.length),
@@ -31,37 +31,37 @@ export function HeroSection() {
   if (isLoading) {
     return (
       <div className="w-full h-[50vh] sm:h-[60vh] min-h-[300px] sm:min-h-[400px] md:min-h-[500px] bg-muted animate-pulse flex items-center justify-center">
-        <span className="text-muted-foreground">Memuat trending drama...</span>
+        <span className="text-muted-foreground">Loading trending films...</span>
       </div>
     );
   }
 
   if (isError || trendingList.length === 0) return null;
 
-  const featuredDrama = trendingList[activeIndex];
+  const featuredFilm = trendingList[activeIndex];
   const nextIndex = (activeIndex + 1) % trendingList.length;
 
   return (
     <div className="relative w-full h-[55vh] sm:h-[60vh] md:h-[70vh] min-h-[320px] sm:min-h-[400px] md:min-h-[500px] max-h-[800px] overflow-hidden group">
       {/* Only render active slide + preload next */}
-      {trendingList.map((drama, index) => {
+      {trendingList.map((film, index) => {
         const isActive = index === activeIndex;
         const isNext = index === nextIndex;
 
         // Only mount active and next slide, skip if no cover image
         if (!isActive && !isNext) return null;
-        if (!drama.cover_url) return null;
+        if (!film.cover_url) return null;
 
         return (
           <div
-            key={drama.id}
+            key={film.id}
             className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
               isActive ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
             <Image
-              src={drama.cover_url}
-              alt={drama.title}
+              src={film.cover_url}
+              alt={film.title}
               fill
               priority={index === 0}
               loading={index === 0 ? "eager" : "lazy"}
@@ -100,35 +100,35 @@ export function HeroSection() {
           </div>
 
           <h1
-            key={`title-${featuredDrama.id}`}
+            key={`title-${featuredFilm.id}`}
             className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground dark:text-white tracking-tight leading-tight animate-in slide-in-from-bottom-5 fade-in duration-700"
           >
-            {featuredDrama.title}
+            {featuredFilm.title}
           </h1>
 
           <p
-            key={`desc-${featuredDrama.id}`}
+            key={`desc-${featuredFilm.id}`}
             className="text-muted-foreground dark:text-gray-200 text-xs sm:text-sm md:text-base lg:text-lg line-clamp-2 sm:line-clamp-3 max-w-2xl animate-in slide-in-from-bottom-5 fade-in duration-700 delay-100 fill-mode-backwards"
           >
-            {featuredDrama.introduction || "Tonton drama eksklusif terbaru dengan episode penuh dan resolusi tinggi hanya di Dramix."}
+            {featuredFilm.introduction || "Watch the latest exclusive films in full episodes and high resolution only on Filmix."}
           </p>
 
           <div
-            key={`btns-${featuredDrama.id}`}
+            key={`btns-${featuredFilm.id}`}
             className="pt-3 sm:pt-6 flex flex-wrap gap-2 sm:gap-4 animate-in slide-in-from-bottom-5 fade-in duration-700 delay-200 fill-mode-backwards"
           >
             <Link
-              href={`/watch/${featuredDrama.id}/1`}
+              href={`/watch/${featuredFilm.id}/1`}
               className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-primary/25 hover:-translate-y-1"
             >
               <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-              Tonton Sekarang
+              Watch Now
             </Link>
             <Link
-              href={`/drama/${featuredDrama.id}`}
+              href={`/film/${featuredFilm.id}`}
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full font-bold text-sm sm:text-base transition-all"
             >
-              Detail Info
+              More Info
             </Link>
           </div>
         </div>

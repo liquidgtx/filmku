@@ -16,27 +16,27 @@ const fontMono = JetBrains_Mono({
   preload: false,
 });
 
-const SITE_NAME = "Dramix";
+const SITE_NAME = "Filmix";
 const SITE_DESC =
-  "Portal streaming short drama terlengkap — koleksi mini-series trending dan populer.";
+  "The ultimate film streaming portal — trending and popular movies & series collection.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dramix.tv"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://filmix.tv"),
   title: {
-    default: `${SITE_NAME} — Short Drama Streaming`,
+    default: `${SITE_NAME} — Film Streaming`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESC,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Short Drama Streaming`,
+    title: `${SITE_NAME} — Film Streaming`,
     description: SITE_DESC,
-    locale: "id_ID",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Short Drama Streaming`,
+    title: `${SITE_NAME} — Film Streaming`,
     description: SITE_DESC,
   },
   robots: {
@@ -57,10 +57,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api-short.stor.co.id" />
-        <link rel="preconnect" href="https://cdn-short.stor.co.id" />
-        <link rel="dns-prefetch" href="https://api-short.stor.co.id" />
-        <link rel="dns-prefetch" href="https://cdn-short.stor.co.id" />
+        <link rel="preconnect" href="https://api.splay.id" />
+        <link rel="dns-prefetch" href="https://api.splay.id" />
       </head>
       <body
         className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased`}

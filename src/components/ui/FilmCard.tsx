@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
 
-interface DramaCardProps {
+interface FilmCardProps {
   id: string | number;
   title: string;
   coverImage: string;
@@ -10,9 +10,9 @@ interface DramaCardProps {
   priority?: boolean;
 }
 
-export function DramaCard({ id, title, coverImage, episodeCount, priority = false }: DramaCardProps) {
+export function FilmCard({ id, title, coverImage, episodeCount, priority = false }: FilmCardProps) {
   return (
-    <Link href={`/drama/${id}`} className="group relative rounded-xl overflow-hidden block aspect-[2/3] bg-muted w-full transition-all duration-300 hover:ring-2 ring-primary ring-offset-2 ring-offset-background">
+    <Link href={`/film/${id}`} className="group relative rounded-xl overflow-hidden block aspect-[2/3] bg-muted w-full transition-all duration-300 hover:ring-2 ring-primary ring-offset-2 ring-offset-background">
       <div className="absolute inset-0 bg-muted flex items-center justify-center">
         <span className="text-muted-foreground text-xs uppercase tracking-widest opacity-50">Cover</span>
       </div>

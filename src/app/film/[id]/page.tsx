@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
 import { fetchServer } from "@/lib/fetch-server";
-import DramaDetailClient from "./DramaDetailClient";
+import FilmDetailClient from "./FilmDetailClient";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-async function getDrama(id: string) {
+async function getFilm(id: string) {
   const res = await fetchServer<{ data: { drama: any; episodes: any[] } }>(
-    `/api/dramas/${id}`
+    `/api/moviebox/${id}`
   );
   return res?.data?.drama ?? null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const drama = await getDrama(id);
+  const film = await getFilm(id);
 
-  if (!drama) {
-    return { title: "Drama Tidak Ditemukan" };
+  if (!film) {
+    return { title: "Film Not Found" };
   }
 
-  const title = drama.title;
+  const title = film.title;
   const description =
-    drama.introduction?.slice(0, 160) ||
-    `Tonton ${drama.title} — ${drama.chapter_count} episode tersedia di Dramix.`;
+    film.introduction?.slice(0, 160) ||
+    `Watch ${film.title} — ${film.chapter_count} episodes available on Filmix.`;
 
   return {
     title,
@@ -33,10 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "video.tv_show",
-      ...(drama.cover_url && {
+      ...(film.cover_url && {
         images: [
           {
-            url: drama.cover_url,
+            url: film.cover_url,
             width: 480,
             height: 720,
             alt: title,
@@ -48,12 +48,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      ...(drama.cover_url && { images: [drama.cover_url] }),
+      ...(film.cover_url && { images: [film.cover_url] }),
     },
   };
 }
 
-export default async function DramaDetailPage({ params }: Props) {
+export default async function FilmDetailPage({ params }: Props) {
   const { id } = await params;
-  return <DramaDetailClient id={id} />;
+  return <FilmDetailClient id={id} />;
 }

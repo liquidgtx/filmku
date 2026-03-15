@@ -1,4 +1,4 @@
-export interface Drama {
+export interface Film {
   id: string | number;
   title: string;
   cover_url: string;
@@ -10,24 +10,31 @@ export interface Drama {
   provider_name?: string;
   provider_slug?: string;
   play_count?: number;
+  release_year?: number;
+  vote_average?: number;
+  raw_data?: Record<string, any>;
+}
+
+export interface Subtitle {
+  lang: string;
+  label: string;
+  url: string;
 }
 
 export interface Episode {
   id: string | number;
-  drama_id: string | number;
-  external_id: string;
+  film_id: string | number;
   episode_index: number;
   episode_name: string;
   video_url: string;
-  subtitle_url: string | null;
-  subtitles: null | object;
   qualities: { [key: string]: string } | null;
+  subtitles: Subtitle[] | null;
   status: "published" | "coming_soon";
   released_at: string | null;
   created_at: string;
 }
 
-export interface DramaDetail extends Drama {
+export interface FilmDetail extends Film {
   data: {
     chapters: Episode[];
   };

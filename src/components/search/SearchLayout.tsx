@@ -5,9 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { FilterSidebar } from "./FilterSidebar";
 import { SearchInput } from "./SearchInput";
-import { DramaCard } from "@/components/ui/DramaCard";
-import { dramaService } from "@/services/drama.service";
-import { useDramas } from "@/hooks/useDramas";
+import { FilmCard } from "@/components/ui/FilmCard";
+import { filmService } from "@/services/film.service";
+import { useFilms } from "@/hooks/useFilms";
 import { useDebounce } from "@/hooks/useDebounce";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 
@@ -17,68 +17,64 @@ export function SearchLayout() {
 
   const initialQuery = searchParams.get("q") || "";
   const initialGenre = searchParams.get("genre") || "";
-  const initialLang = searchParams.get("lang") || "";
 
   const [globalSearchStr, setGlobalSearchStr] = useState(initialQuery);
   const [activeGenre, setActiveGenre] = useState(initialGenre);
-  const [activeLang, setActiveLang] = useState(initialLang);
   const [page, setPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  const activeFilterCount = (activeGenre ? 1 : 0) + (activeLang ? 1 : 0);
+  const activeFilterCount = activeGenre ? 1 : 0;
 
   const debouncedQuery = useDebounce(globalSearchStr, 400);
 
-  const isSearching = !!(debouncedQuery || activeGenre || activeLang);
+  const isSearching = !!(debouncedQuery || activeGenre);
 
   // Reset page when filters change
   useEffect(() => {
     setPage(1);
-  }, [debouncedQuery, activeGenre, activeLang]);
+  }, [debouncedQuery, activeGenre]);
 
   // Sync state to URL
   useEffect(() => {
     const params = new URLSearchParams();
     if (debouncedQuery) params.set("q", debouncedQuery);
     if (activeGenre) params.set("genre", activeGenre);
-    if (activeLang) params.set("lang", activeLang);
 
     const newPath = `/search${params.toString() ? `?${params.toString()}` : ""}`;
     router.replace(newPath, { scroll: false });
-  }, [debouncedQuery, activeGenre, activeLang, router]);
+  }, [debouncedQuery, activeGenre, router]);
 
-  // Search via /api/search endpoint
+  // Search via /api/moviebox/search endpoint
   const {
     data: searchData,
     error: searchError,
     isLoading: searchLoading,
   } = useSWR(
     isSearching
-      ? `search-${debouncedQuery}-${activeGenre}-${activeLang}-${page}`
+      ? `search-${debouncedQuery}-${activeGenre}-${page}`
       : null,
     () =>
-      dramaService.search({
+      filmService.search({
         q: debouncedQuery || "*",
         tag: activeGenre || undefined,
-        language: activeLang || undefined,
         page,
         per_page: 20,
       }),
     { revalidateOnFocus: false, dedupingInterval: 30_000 }
   );
 
-  // Recommendations: latest dramas when not searching
+  // Recommendations: latest films when not searching
   const {
-    dramas: recDramas,
+    films: recFilms,
     isLoading: recLoading,
     isError: recError,
-  } = useDramas(1, 20);
+  } = useFilms(1, 20);
 
   const searchResults = searchData?.data || [];
   const searchMeta = searchData?.meta;
   const totalPages = searchMeta?.total_pages || 1;
 
-  const displayDramas = isSearching ? searchResults : recDramas;
+  const displayFilms = isSearching ? searchResults : recFilms;
   const isLoading = isSearching ? searchLoading : recLoading;
   const isError = isSearching ? searchError : recError;
 
@@ -106,9 +102,7 @@ export function SearchLayout() {
         <aside className="hidden md:block w-64 lg:w-72 shrink-0">
           <FilterSidebar
             activeGenre={activeGenre}
-            activeLanguage={activeLang}
             onGenreChange={setActiveGenre}
-            onLanguageChange={setActiveLang}
           />
         </aside>
 
@@ -131,12 +125,8 @@ export function SearchLayout() {
               </div>
               <FilterSidebar
                 activeGenre={activeGenre}
-                activeLanguage={activeLang}
                 onGenreChange={(genre) => {
                   setActiveGenre(genre);
-                }}
-                onLanguageChange={(lang) => {
-                  setActiveLang(lang);
                 }}
               />
             </div>
@@ -171,11 +161,11 @@ export function SearchLayout() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold tracking-tight">
-                {isSearching ? "Hasil Pencarian" : "Drama Terbaru"}
+                {isSearching ? "Search Results" : "Latest Films"}
               </h2>
               {isSearching && searchMeta && (
                 <span className="text-sm text-muted-foreground font-medium">
-                  {searchMeta.total} drama ditemukan
+                  {searchMeta.total} films found
                 </span>
               )}
             </div>
@@ -191,37 +181,36 @@ export function SearchLayout() {
               </div>
             ) : isError ? (
               <div className="p-8 text-center bg-destructive/10 text-destructive rounded-2xl border border-destructive/20">
-                <p className="font-medium">Gagal memuat data.</p>
+                <p className="font-medium">Failed to load data.</p>
                 <p className="text-sm opacity-80 mt-1">
-                  Coba muat ulang halaman atau periksa koneksi internet kamu.
+                  Try reloading the page or check your internet connection.
                 </p>
               </div>
-            ) : displayDramas.length === 0 ? (
+            ) : displayFilms.length === 0 ? (
               <div className="p-12 text-center bg-muted/30 rounded-2xl border border-border flex flex-col items-center justify-center min-h-[250px] sm:min-h-[400px]">
-                <span className="text-4xl mb-4">🕵️‍♂️</span>
                 <p className="font-medium text-lg text-foreground">
-                  Drama tidak ditemukan
+                  No films found
                 </p>
                 <p className="text-sm text-muted-foreground mt-2 max-w-sm">
-                  Tidak ada drama yang cocok dengan &quot;{debouncedQuery}
-                  &quot;. Coba kata kunci lain.
+                  No films match &quot;{debouncedQuery}
+                  &quot;. Try a different keyword.
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-                {displayDramas.map((drama: any) => (
-                  <DramaCard
-                    key={drama.id}
-                    id={drama.id}
-                    title={drama.title}
-                    coverImage={drama.cover_url}
-                    episodeCount={drama.chapter_count}
+                {displayFilms.map((film: any) => (
+                  <FilmCard
+                    key={film.id}
+                    id={film.id}
+                    title={film.title}
+                    coverImage={film.cover_url}
+                    episodeCount={film.chapter_count}
                   />
                 ))}
               </div>
             )}
 
-            {/* Pagination untuk hasil search */}
+            {/* Pagination for search results */}
             {isSearching && totalPages > 1 && !isLoading && (
               <div className="flex items-center justify-center gap-1.5 pt-4">
                 <button

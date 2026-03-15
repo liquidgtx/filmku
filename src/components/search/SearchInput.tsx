@@ -28,7 +28,7 @@ export function SearchInput({ keyword, onChange, isLoading }: SearchInputProps) 
         type="text"
         value={keyword}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Cari judul drama, aktor, atau keyword..."
+        placeholder="Search by title, actor, or keyword..."
         className="flex h-14 w-full rounded-2xl border border-input bg-background/50 pl-12 pr-12 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all shadow-sm hover:shadow-md focus:shadow-md"
       />
 

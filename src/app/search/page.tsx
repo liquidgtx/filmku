@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { SearchLayout } from "@/components/search/SearchLayout";
 
 export const metadata: Metadata = {
-  title: "Cari Drama",
+  title: "Search Films",
   description:
-    "Cari dan temukan short drama favoritmu — filter berdasarkan genre, bahasa, dan provider.",
+    "Search and discover your favorite films — filter by genre and provider.",
 };
 
 export default function SearchPage() {

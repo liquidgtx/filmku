@@ -2,10 +2,16 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 
+interface SubtitleTrack {
+  lang: string;
+  label: string;
+  url: string;
+}
+
 interface VideoPlayerProps {
   src: string;                           // MP4 or .m3u8 HLS URL
   qualities?: Record<string, string>;    // { "480p": "...", "720p": "..." }
-  subtitleUrl?: string | null;           // VTT subtitle URL
+  subtitles?: SubtitleTrack[];           // Array of subtitle tracks
   poster?: string;
 }
 
@@ -58,7 +64,7 @@ function formatTime(sec: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function VideoPlayer({ src, qualities = {}, subtitleUrl, poster }: VideoPlayerProps) {
+export function VideoPlayer({ src, qualities = {}, subtitles = [], poster }: VideoPlayerProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<any>(null);
@@ -238,14 +244,15 @@ export function VideoPlayer({ src, qualities = {}, subtitleUrl, poster }: VideoP
         crossOrigin="anonymous"
         onDoubleClick={toggleFullscreen}
       >
-        {subtitleUrl && (
+        {subtitles.map((sub) => (
           <track
+            key={sub.lang}
             kind="subtitles"
-            src={subtitleUrl}
-            srcLang="id"
-            label="Subtitle"
+            src={sub.url}
+            srcLang={sub.lang}
+            label={sub.label}
           />
-        )}
+        ))}
       </video>
 
       {/* ── Big Play Button (center) ─────────────────────────────────────── */}
@@ -326,7 +333,7 @@ export function VideoPlayer({ src, qualities = {}, subtitleUrl, poster }: VideoP
             <div className="flex-1" />
 
             {/* Subtitle toggle */}
-            {subtitleUrl && (
+            {subtitles.length > 0 && (
               <button
                 onClick={toggleSubtitle}
                 className={`w-8 h-8 sm:w-7 sm:h-7 p-1.5 sm:p-1 transition-colors ${subtitleActive ? "text-primary" : "text-white/70 hover:text-white"}`}

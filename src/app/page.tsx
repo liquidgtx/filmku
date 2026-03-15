@@ -2,18 +2,20 @@
 
 import { useState } from "react";
 import { HeroSection } from "@/components/home/HeroSection";
-import { DramaGrid } from "@/components/home/DramaGrid";
+import { FilmGrid } from "@/components/home/FilmGrid";
 
 const CATEGORIES = [
-  { label: "Semua", tag: "" },
-  { label: "Romansa", tag: "Romansa" },
-  { label: "CEO", tag: "Ceo" },
-  { label: "Keluarga", tag: "Keluarga" },
-  { label: "Time Travel", tag: "Time Travel" },
-  { label: "Balas Dendam", tag: "Pembalasan dendam" },
-  { label: "Komedi", tag: "Komedi" },
-  { label: "Action", tag: "Counterattack" },
+  { label: "All", tag: "" },
   { label: "Drama", tag: "Drama" },
+  { label: "Comedy", tag: "Comedy" },
+  { label: "Documentary", tag: "Documentary" },
+  { label: "Horror", tag: "Horror" },
+  { label: "Thriller", tag: "Thriller" },
+  { label: "Romance", tag: "Romance" },
+  { label: "Action", tag: "Action" },
+  { label: "Crime", tag: "Crime" },
+  { label: "Fantasy", tag: "Fantasy" },
+  { label: "Family", tag: "Family" },
 ];
 
 export default function Home() {
@@ -41,7 +43,7 @@ export default function Home() {
         </div>
       </div>
 
-      <DramaGrid tag={activeTag || undefined} />
+      <FilmGrid tag={activeTag || undefined} />
     </div>
   );
 }

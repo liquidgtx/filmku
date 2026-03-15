@@ -12,7 +12,7 @@ export function Navbar() {
             <Clapperboard className="w-5 h-5" />
           </div>
           <span className="font-bold text-xl hidden sm:inline-block tracking-tight text-foreground">
-            Dramix
+            Filmix
           </span>
         </Link>
 
@@ -24,7 +24,7 @@ export function Navbar() {
                 <Search className="w-4 h-4" />
               </div>
               <div className="w-full pl-10 pr-4 py-2 bg-muted/50 border border-transparent hover:border-border rounded-full text-sm text-muted-foreground flex items-center transition-all duration-200 ease-in-out">
-                <span>Cari judul...</span>
+                <span>Search titles...</span>
               </div>
             </div>
           </Link>
